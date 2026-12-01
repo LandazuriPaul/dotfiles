@@ -23,19 +23,14 @@ First, make sure that we went through the [INSTALL.md](./INSTALL.md) and have mi
 
 # CLI Tools
 
-1. For macOS, install the Xcode Command Line tools and GNU implementations of common CLI tools:
+1. For macOS, install the Xcode Command Line tools and GNU implementations of common CLI tools as well as the btop utility which isn't available via mise (for arm64/darwin):
 
    ```sh
    xcode-select --install
-   brew install grep gnu-sed
+   brew install grep gnu-sed btop
    ```
 
-2. Install some utilities via brew [btop](https://github.com/aristocratos/btop), [dtop](https://dtop.dev/):
-   ```sh
-   brew install btop dtop
-   ```
-
-3. Install [tmux](https://github.com/tmux/tmux) and [its package manager](https://github.com/tmux-plugins/tpm)):
+2. Install [tmux](https://github.com/tmux/tmux) and [its package manager](https://github.com/tmux-plugins/tpm)):
 
    ```sh
    mkdir -p $HOME/.tmux/plugins
