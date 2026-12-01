@@ -3,6 +3,7 @@
 trusted_config_paths = [
     '~/dev',
 ]
+
 {{ if eq .chezmoi.os "darwin" -}}
 # Docker Desktop is the container runtime; skip the Colima/Lima pins that project configs might declare
 disable_tools = ["aqua:abiosoft/colima", "aqua:lima-vm/lima"]
@@ -28,6 +29,11 @@ zoxide = "latest"
 # Kubernetes: k9s also on raichu, to inspect its own cluster (its kubeconfig
 # is already there, and k9s runs as your user, like kubectl)
 k9s = "latest"
+
+{{ if eq .chezmoi.os "linux" }}
+# btop is available on linux. For arm64/darwin, use brew.
+btop = "latest"
+{{- end }}
 
 {{ if ne .hostname "raichu" -}}
 # Everything below stays off raichu: it faces the internet, so it only gets
