@@ -6,5 +6,10 @@ source ~/.shell/functions/common.sh
 [ -f ~/.shell/functions/enapi.sh ] && source ~/.shell/functions/enapi.sh
 {{- end }}
 
+{{ if eq .hostname "raichu" -}}
+# raichu
+[ -f ~/.shell/functions/raichu.sh ] && source ~/.shell/functions/raichu.sh
+{{- end }}
+
 # Load local functions
 [ -f ~/.shell/functions/local.sh ] && source ~/.shell/functions/local.sh

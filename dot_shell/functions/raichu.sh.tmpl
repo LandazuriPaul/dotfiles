@@ -1,0 +1,25 @@
+{{ if eq .hostname "raichu" -}}
+# ---
+# --- Package upgrades (raichu)
+# ---
+# Run apt in a tmux session so it survives the SSH session dropping, which
+# happens whenever the tailscale package restarts tailscaled mid-upgrade.
+# Reattaches to the session if it already exists (e.g. after a disconnect);
+# otherwise creates it and starts the upgrade. The session doesn't survive a
+# reboot, so the next call after one starts fresh. `exit` closes it when done.
+apt-upgrade() {
+  local session=apt-upgrade
+
+  if ! tmux has-session -t "=$session" 2>/dev/null; then
+    tmux new-session -d -s "$session"
+    tmux send-keys -t "=$session:" \
+      'sudo apt update && sudo apt upgrade; [ -f /var/run/reboot-required ] && cat /var/run/reboot-required' Enter
+  fi
+
+  if [ -n "$TMUX" ]; then
+    tmux switch-client -t "=$session"
+  else
+    tmux attach-session -t "=$session"
+  fi
+}
+{{- end }}
